@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.erpsystem.javafx.controller.AccountingController"
+      spacing="15"
+      style="-fx-background-color: #f5f5f5; -fx-padding: 20;">
+    
+    <!-- Header -->
+    <HBox alignment="CENTER_LEFT" spacing="10">
+        <VBox spacing="5">
+            <Label text="Accounting Management" style="-fx-font-size: 24; -fx-font-weight: bold;"/>
+            <Label text="Track financial records and manage accounts" style="-fx-text-fill: #666;"/>
+        </VBox>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="📊 Export Report" style="-fx-padding: 8 12;"/>
+        <Button text="🔄 Sync" style="-fx-padding: 8 12;"/>
+    </HBox>
+
+    <!-- Tabs -->
+    <TabPane fx:id="accountingTabPane" tabClosingPolicy="UNAVAILABLE">
+        <!-- General Ledger Tab -->
+        <Tab text="📖 General Ledger" closable="false">
+            <VBox spacing="10" style="-fx-padding: 15;">
+                <HBox spacing="10">
+                    <TextField fx:id="ledgerSearchField" promptText="Search by invoice or customer..." HBox.hgrow="ALWAYS"/>
+                    <Button text="🔍 Filter" style="-fx-padding: 8 12;"/>
+                    <Button text="➕ New Entry" style="-fx-padding: 8 12;"/>
+                </HBox>
+                <TableView fx:id="ledgerTableView" prefHeight="400">
+                    <columns>
+                        <TableColumn text="Entry ID" prefWidth="80"/>
+                        <TableColumn text="Date" prefWidth="100"/>
+                        <TableColumn text="Description" prefWidth="150"/>
+                        <TableColumn text="Debit (KSH)" prefWidth="120"/>
+                        <TableColumn text="Credit (KSH)" prefWidth="120"/>
+                    </columns>
+                </TableView>
+            </VBox>
+        </Tab>
+
+        <!-- GST Invoices Tab -->
+        <Tab text="📋 GST Invoices" closable="false">
+            <VBox spacing="10" style="-fx-padding: 15;">
+                <HBox spacing="10">
+                    <ComboBox fx:id="gstStatusFilter" promptText="Filter by Status" prefWidth="200"/>
+                    <Button text="📁 View Filed Returns" style="-fx-padding: 8 12;"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button text="📤 Upload Return" style="-fx-padding: 8 12;"/>
+                </HBox>
+                <TableView fx:id="gstInvoicesTableView" prefHeight="400">
+                    <columns>
+                        <TableColumn text="Invoice ID" prefWidth="80"/>
+                        <TableColumn text="Invoice #" prefWidth="100"/>
+                        <TableColumn text="Amount (KSH)" prefWidth="120"/>
+                        <TableColumn text="GST Amount (KSH)" prefWidth="120"/>
+                        <TableColumn text="Status" prefWidth="100"/>
+                    </columns>
+                </TableView>
+            </VBox>
+        </Tab>
+
+        <!-- Reports Tab -->
+        <Tab text="📊 Reports" closable="false">
+            <VBox spacing="15" style="-fx-padding: 15;">
+                <Label text="Financial Reports" style="-fx-font-size: 16; -fx-font-weight: bold;"/>
+                
+                <GridPane hgap="15" vgap="15">
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="25"/>
+                        <ColumnConstraints percentWidth="25"/>
+                        <ColumnConstraints percentWidth="25"/>
+                        <ColumnConstraints percentWidth="25"/>
+                    </columnConstraints>
+                    
+                    <!-- Profit & Loss Card -->
+                    <VBox spacing="10" style="-fx-border-color: #e0e0e0; -fx-border-radius: 4; -fx-padding: 15; -fx-background-color: white;" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                        <Label text="💰 Profit & Loss" style="-fx-font-size: 12; -fx-font-weight: bold;"/>
+                        <Label fx:id="profitLossLabel" text="Loading..." style="-fx-font-size: 14; -fx-text-fill: #27ae60;"/>
+                        <Button text="View Details" style="-fx-padding: 5 10; -fx-font-size: 11;"/>
+                    </VBox>
+                    
+                    <!-- Balance Sheet Card -->
+                    <VBox spacing="10" style="-fx-border-color: #e0e0e0; -fx-border-radius: 4; -fx-padding: 15; -fx-background-color: white;" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                        <Label text="📊 Balance Sheet" style="-fx-font-size: 12; -fx-font-weight: bold;"/>
+                        <Label fx:id="balanceSheetLabel" text="Loading..." style="-fx-font-size: 14; -fx-text-fill: #3498db;"/>
+                        <Button text="View Details" style="-fx-padding: 5 10; -fx-font-size: 11;"/>
+                    </VBox>
+                    
+                    <!-- Cash Flow Card -->
+                    <VBox spacing="10" style="-fx-border-color: #e0e0e0; -fx-border-radius: 4; -fx-padding: 15; -fx-background-color: white;" GridPane.columnIndex="2" GridPane.rowIndex="0">
+                        <Label text="💵 Cash Flow" style="-fx-font-size: 12; -fx-font-weight: bold;"/>
+                        <Label fx:id="cashFlowLabel" text="Loading..." style="-fx-font-size: 14; -fx-text-fill: #9b59b6;"/>
+                        <Button text="View Details" style="-fx-padding: 5 10; -fx-font-size: 11;"/>
+                    </VBox>
+                    
+                    <!-- GST Summary Card -->
+                    <VBox spacing="10" style="-fx-border-color: #e0e0e0; -fx-border-radius: 4; -fx-padding: 15; -fx-background-color: white;" GridPane.columnIndex="3" GridPane.rowIndex="0">
+                        <Label text="🏛️ GST Summary" style="-fx-font-size: 12; -fx-font-weight: bold;"/>
+                        <Label fx:id="gstSummaryLabel" text="Loading..." style="-fx-font-size: 14; -fx-text-fill: #e74c3c;"/>
+                        <Button text="View Details" style="-fx-padding: 5 10; -fx-font-size: 11;"/>
+                    </VBox>
+                </GridPane>
+            </VBox>
+        </Tab>
+
+        <!-- Chart of Accounts Tab -->
+        <Tab text="📑 Chart of Accounts" closable="false">
+            <VBox spacing="10" style="-fx-padding: 15;">
+                <HBox spacing="10">
+                    <TextField fx:id="accountNameField" promptText="Enter account name..." HBox.hgrow="ALWAYS"/>
+                    <Button fx:id="addAccountButton" text="➕ Add Account" style="-fx-padding: 8 12;"/>
+                </HBox>
+                <TableView fx:id="chartOfAccountsTableView" prefHeight="400">
+                    <columns>
+                        <TableColumn text="Account Code" prefWidth="100"/>
+                        <TableColumn text="Account Name" prefWidth="200"/>
+                        <TableColumn text="Account Type" prefWidth="120"/>
+                        <TableColumn text="Balance (KSH)" prefWidth="120"/>
+                        <TableColumn text="Action" prefWidth="80"/>
+                    </columns>
+                </TableView>
+            </VBox>
+        </Tab>
+    </TabPane>
+
+</VBox>

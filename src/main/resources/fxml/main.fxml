@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.erpsystem.javafx.controller.MainController"
+            fx:id="mainBorderPane"
+            prefWidth="1400" prefHeight="800">
+    <style>
+        .root {
+            -fx-font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+        }
+    </style>
+
+    <!-- Left Sidebar -->
+    <left>
+        <VBox fx:id="sidebarVBox"
+              prefWidth="250"
+              style="-fx-background-color: #2c3e50; -fx-border-color: #34495e; -fx-border-right: 1;">
+            <padding>
+                <Insets top="10" left="10" right="10" bottom="10"/>
+            </padding>
+        </VBox>
+    </left>
+
+    <!-- Main Content Area -->
+    <center>
+        <VBox spacing="0" style="-fx-background-color: #f5f5f5;">
+            <!-- Header -->
+            <HBox prefHeight="60" style="-fx-background-color: #ffffff; -fx-border-color: #e0e0e0; -fx-border-bottom: 1;">
+                <padding>
+                    <Insets left="20" right="20"/>
+                </padding>
+                <Label fx:id="appTitleLabel"
+                       text="ERP System Dashboard"
+                       style="-fx-font-size: 16; -fx-font-weight: bold;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+            </HBox>
+
+            <!-- Content Area -->
+            <ScrollPane fx:id="contentScrollPane"
+                        fitToWidth="true"
+                        VBox.vgrow="ALWAYS"
+                        style="-fx-padding: 0; -fx-border-color: transparent;">
+                <content>
+                    <VBox alignment="CENTER" style="-fx-padding: 20;">
+                        <Label text="Loading..." style="-fx-font-size: 18;"/>
+                    </VBox>
+                </content>
+            </ScrollPane>
+        </VBox>
+    </center>
+</BorderPane>

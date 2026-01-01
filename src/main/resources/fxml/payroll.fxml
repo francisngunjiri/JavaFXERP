@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.erpsystem.javafx.controller.PayrollController"
+      spacing="15"
+      style="-fx-background-color: #f5f5f5; -fx-padding: 20;">
+
+    <!-- Header -->
+    <HBox alignment="CENTER_LEFT" spacing="10">
+        <VBox spacing="5">
+            <Label text="Payroll Management" style="-fx-font-size: 24; -fx-font-weight: bold;"/>
+            <Label text="Manage employee salaries, attendance, and statutory reports" style="-fx-text-fill: #666;"/>
+        </VBox>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="👥 Add Employee" style="-fx-padding: 8 12;"/>
+        <Button text="📊 Export Payroll" style="-fx-padding: 8 12;"/>
+    </HBox>
+
+    <!-- Tabs -->
+    <TabPane fx:id="payrollTabPane" tabClosingPolicy="UNAVAILABLE">
+        
+        <!-- Salary Structure Tab -->
+        <Tab text="💰 Salary Structure" closable="false">
+            <VBox spacing="10" style="-fx-padding: 15;">
+                <Label text="Employee Salary Structures" style="-fx-font-size: 14; -fx-font-weight: bold;"/>
+                
+                <HBox spacing="10">
+                    <TextField fx:id="employeeSearchField" promptText="Search employee by name..." HBox.hgrow="ALWAYS"/>
+                    <ComboBox fx:id="departmentFilter" promptText="Filter by Department" prefWidth="200"/>
+                    <Button text="🔍 Search" style="-fx-padding: 8 12;"/>
+                </HBox>
+                
+                <TableView fx:id="salaryTableView" prefHeight="400"/>
+            </VBox>
+        </Tab>
+
+        <!-- Payroll Processing Tab -->
+        <Tab text="📋 Payroll Processing" closable="false">
+            <VBox spacing="10" style="-fx-padding: 15;">
+                <Label text="Process Payroll" style="-fx-font-size: 14; -fx-font-weight: bold;"/>
+                
+                <HBox spacing="10">
+                    <Label text="Select Month:" style="-fx-font-weight: bold;"/>
+                    <ComboBox fx:id="monthSelector" prefWidth="200"/>
+                    <Button fx:id="processPayrollButton" text="✅ Process Payroll" 
+                            onAction="#handleProcessPayroll" style="-fx-padding: 8 12; -fx-font-weight: bold;"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="totalPayrollLabel" text="Total Payroll: KSH 0.00" 
+                           style="-fx-font-size: 12; -fx-font-weight: bold; -fx-text-fill: #27ae60;"/>
+                </HBox>
+                
+                <Separator/>
+                
+                <TableView fx:id="payrollTableView" prefHeight="400"/>
+            </VBox>
+        </Tab>
+
+        <!-- Statutory Reports Tab -->
+        <Tab text="📄 Statutory Reports" closable="false">
+            <VBox spacing="10" style="-fx-padding: 15;">
+                <Label text="Tax and Compliance Reports" style="-fx-font-size: 14; -fx-font-weight: bold;"/>
+                
+                <HBox spacing="10">
+                    <Button fx:id="generateITRButton" text="📊 Generate Income Tax Returns (ITR)" 
+                            onAction="#handleGenerateITR" style="-fx-padding: 8 12;"/>
+                    <Button fx:id="generatePFReportButton" text="💼 Generate PF Report" 
+                            onAction="#handleGeneratePFReport" style="-fx-padding: 8 12;"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button text="📥 Download Reports" style="-fx-padding: 8 12;"/>
+                </HBox>
+                
+                <TableView fx:id="statutoryReportsTableView" prefHeight="400"/>
+                
+                <VBox spacing="5" style="-fx-border-color: #e0e0e0; -fx-border-radius: 4; -fx-padding: 10;">
+                    <Label text="Statutory Compliance Checklist" style="-fx-font-size: 12; -fx-font-weight: bold;"/>
+                    <Label text="✓ PF deposits: 12% employer + 12% employee monthly" style="-fx-font-size: 11;"/>
+                    <Label text="✓ TDS filing: Quarterly returns required" style="-fx-font-size: 11;"/>
+                    <Label text="✓ Annual ITR: Due by June 30th of next financial year" style="-fx-font-size: 11;"/>
+                    <Label text="✓ Gratuity provisions: As per Payment of Gratuity Act" style="-fx-font-size: 11;"/>
+                </VBox>
+            </VBox>
+        </Tab>
+
+        <!-- Attendance Tab -->
+        <Tab text="🕒 Attendance" closable="false">
+            <VBox spacing="10" style="-fx-padding: 15;">
+                <Label text="Employee Attendance Tracking" style="-fx-font-size: 14; -fx-font-weight: bold;"/>
+                
+                <HBox spacing="10">
+                    <Label text="Select Date:" style="-fx-font-weight: bold;"/>
+                    <DatePicker fx:id="attendanceDatePicker" prefWidth="200"/>
+                    <Button text="📅 View Attendance" style="-fx-padding: 8 12;"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button text="📊 Mark Attendance" style="-fx-padding: 8 12;"/>
+                </HBox>
+                
+                <Label text="Today's Attendance Summary: Present: 4 | Absent: 1 | Late: 1" 
+                       style="-fx-text-fill: #2980b9; -fx-font-size: 11;"/>
+                
+                <TableView fx:id="attendanceTableView" prefHeight="400"/>
+            </VBox>
+        </Tab>
+
+    </TabPane>
+
+</VBox>
+
